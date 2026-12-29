@@ -2,17 +2,6 @@
 
 Binary NLP classifier that distinguishes fake vs. real news articles using **TF-IDF vectorization** and a **Random Forest classifier** (`scikit-learn`).
 
-## Architecture
-
-```mermaid
-flowchart LR
-    RAW["data/Fake.csv + data/True.csv<br/>(44,898 raw rows)"] --> CLEAN["clean_article()<br/>(Strip Reuters dateline, drop empty,<br/>deduplicate → 38,638 unique)"]
-    CLEAN --> SPLIT["Stratified 80/20 Split<br/>(random_state=42)"]
-    SPLIT --> TFIDF["TfidfVectorizer<br/>(English stopwords, max_df=0.7,<br/>max_features=20,000)"]
-    TFIDF --> RF["RandomForestClassifier<br/>(100 trees, random_state=42)"]
-    RF --> EVAL["Evaluation & predict_news()<br/>(96.53% accuracy, F1, confusion matrix)"]
-```
-
 ## Highlights & Data Cleaning
 
 Using the [Kaggle Fake and Real News Dataset](https://www.kaggle.com/datasets/clmentbisaillon/fake-and-real-news-dataset) (`Fake.csv` and `True.csv`):
